@@ -319,6 +319,115 @@ h4 {
   color: var(--muted);
 }
 
+/* Sub-pages */
+.topbar nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 2px 0 var(--accent);
+}
+
+.page-head {
+  margin-top: 48px;
+}
+
+.page-title {
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent);
+  font-size: 2rem;
+}
+
+.page-body {
+  margin-top: 28px;
+}
+
+.page-body > h3.sub:first-child {
+  margin-top: 0;
+}
+
+.entries .meta {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.entries .list-lead {
+  margin-top: 10px;
+}
+
+.outcomes {
+  margin: 4px 0 0;
+  padding-left: 1.4em;
+  font-size: 0.9375rem;
+}
+
+.outcomes li + li,
+.entries .outcomes li + li {
+  margin-top: 2px;
+}
+
+.entries p + p {
+  margin-top: 6px;
+}
+
+/* CV page */
+.cv-head {
+  position: relative;
+  margin-top: 48px;
+}
+
+.cv-contact {
+  margin: 4px 0 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.print {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.print:hover {
+  background: var(--soft);
+}
+
+.more {
+  float: right;
+  margin-top: 10px;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.cv-head ~ section {
+  margin-top: 40px;
+}
+
+.cv-head ~ section .projects li + li,
+.entries.compact li + li {
+  margin-top: 8px;
+}
+
+.cv-head ~ section .pubs li + li {
+  margin-top: 8px;
+}
+
+.cv-head ~ section .pubs {
+  font-size: 0.9375rem;
+}
+
+.cv-head ~ section .projects h4 {
+  font-weight: 400;
+  font-size: 0.9375rem;
+}
+
 footer {
   margin: 72px 0 40px;
   padding-top: 16px;
@@ -362,6 +471,11 @@ footer p {
     gap: 2px 16px;
   }
 
+  .print {
+    position: static;
+    margin-top: 12px;
+  }
+
   html {
     scroll-padding-top: 96px;
   }
@@ -378,7 +492,9 @@ footer p {
     --accent: #000;
   }
 
-  .topbar {
+  .topbar,
+  .print,
+  .more {
     display: none;
   }
 
