@@ -186,10 +186,10 @@ h2 {
 }
 
 h3.sub {
-  margin: 32px 0 12px;
-  font-size: 0.8125rem;
+  margin: 36px 0 12px;
+  font-size: 1.125rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -253,15 +253,13 @@ section > p {
 
 .role {
   display: inline-block;
-  margin-left: 6px;
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
   font-size: 0.75rem;
-  letter-spacing: 0.02em;
   color: var(--muted);
   white-space: nowrap;
-}
-
-.role::before {
-  content: "· ";
+  vertical-align: 1px;
 }
 
 .doi {
