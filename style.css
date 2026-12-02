@@ -1,11 +1,12 @@
 /* Colors and fonts can be changed here in one place */
 :root {
   --bg: #ffffff;
-  --text: #1c2024;
-  --muted: #5d656e;
-  --line: #e2e4e8;
-  --soft: #f4f6f8;
-  --accent: #14406e;
+  --text: #253242;
+  --muted: #5f6875;
+  --line: #dde4ec;
+  --soft: #eef4fb;
+  --accent: #2f62c4;
+  --point: #d9531f;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
     Georgia, "Noto Serif KR", serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
@@ -14,12 +15,13 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #14171a;
-    --text: #e4e6e9;
-    --muted: #9aa2ab;
-    --line: #2b3036;
-    --soft: #1c2025;
-    --accent: #8dbbe8;
+    --bg: #12161f;
+    --text: #e3e7ee;
+    --muted: #9aa3b2;
+    --line: #2a3140;
+    --soft: #1a2130;
+    --accent: #8fb4f5;
+    --point: #f08a5d;
   }
 }
 
@@ -120,8 +122,8 @@ a:hover {
 h1 {
   margin: 0;
   font-family: var(--serif);
-  font-size: 2.375rem;
-  line-height: 1.2;
+  font-size: 2.75rem;
+  line-height: 1.15;
   letter-spacing: -0.01em;
 }
 
@@ -138,7 +140,7 @@ h1 {
 .notice {
   margin: 12px 0 0;
   padding: 8px 12px;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--point);
   background: var(--soft);
   font-size: 0.9375rem;
 }
@@ -177,7 +179,7 @@ section {
 h2 {
   margin: 0 0 20px;
   padding-bottom: 8px;
-  border-bottom: 2px solid var(--accent);
+  border-bottom: 1px solid var(--line);
   font-family: var(--serif);
   font-size: 1.5rem;
   line-height: 1.3;
@@ -204,16 +206,15 @@ section > p {
 .interests {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 28px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .interests li {
-  padding: 16px;
-  background: var(--soft);
-  border-radius: 4px;
+  padding-top: 12px;
+  border-top: 2px solid var(--accent);
 }
 
 .interests h3 {
@@ -252,19 +253,83 @@ section > p {
 
 .role {
   display: inline-block;
-  padding: 0 7px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
+  margin-left: 6px;
   font-size: 0.75rem;
+  letter-spacing: 0.02em;
   color: var(--muted);
   white-space: nowrap;
-  vertical-align: 1px;
+}
+
+.role::before {
+  content: "· ";
 }
 
 .doi {
   display: block;
   font-size: 0.8125rem;
   overflow-wrap: anywhere;
+}
+
+/* Publication list (year column + title first) */
+.publist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.publist li {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: 0 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.publist li:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.yr {
+  padding-top: 1px;
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.publist p {
+  margin: 0;
+}
+
+.pub-title {
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.pub-authors {
+  margin-top: 3px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.pub-authors b {
+  color: var(--text);
+}
+
+.publist .pub-venue {
+  margin-top: 2px;
+  font-size: 0.9375rem;
+}
+
+.pub-venue i {
+  font-family: var(--serif);
+  font-size: 1rem;
+}
+
+.pub-doi {
+  margin-top: 2px;
 }
 
 /* Projects, teaching, experience, education */
@@ -331,9 +396,9 @@ h4 {
 }
 
 .page-title {
-  padding-bottom: 10px;
-  border-bottom: 2px solid var(--accent);
-  font-size: 2rem;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 2.25rem;
 }
 
 .page-body {
@@ -460,6 +525,15 @@ footer p {
 
   .interests {
     grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .publist li {
+    grid-template-columns: 1fr;
+  }
+
+  .yr:empty {
+    display: none;
   }
 
   .row {
@@ -467,8 +541,24 @@ footer p {
     gap: 0;
   }
 
+  .topbar-inner {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
   .topbar nav {
-    gap: 2px 16px;
+    width: 100%;
+    justify-content: space-between;
+    gap: 2px 8px;
+    font-size: 0.875rem;
+  }
+
+  .wrap {
+    padding: 0 20px;
+  }
+
+  section {
+    margin-top: 44px;
   }
 
   .print {
@@ -490,6 +580,7 @@ footer p {
     --line: #bbb;
     --soft: #fff;
     --accent: #000;
+    --point: #000;
   }
 
   .topbar,
@@ -517,6 +608,7 @@ footer p {
   }
 
   .pubs li,
+  .publist li,
   .projects li,
   .entries li {
     break-inside: avoid;
